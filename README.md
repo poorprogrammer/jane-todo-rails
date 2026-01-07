@@ -7,6 +7,7 @@ A modern, beautiful Todo application built with Ruby on Rails 8.1 and Hotwire.
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.x-38B2AC?logo=tailwindcss)
 ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite)
 ![Hotwire](https://img.shields.io/badge/Hotwire-Turbo%20%2B%20Stimulus-yellow)
+![Coverage](https://img.shields.io/badge/Coverage-93.98%25-brightgreen)
 
 ## Features
 
