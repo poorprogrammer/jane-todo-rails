@@ -1,0 +1,48 @@
+<%= form_with model: category, class: "space-y-6", data: { turbo: false } do |f| %>
+  <% if category.errors.any? %>
+    <div class="bg-red-500/20 border border-red-500/50 text-red-200 px-4 py-3 rounded-xl">
+      <h3 class="font-medium mb-2"><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h3>
+      <ul class="list-disc list-inside text-sm">
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, class: "block text-sm font-medium text-white/80 mb-2" %>
+    <%= f.text_field :name, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition", placeholder: "Category name" %>
+  </div>
+
+  <div>
+    <%= f.label :color, class: "block text-sm font-medium text-white/80 mb-2" %>
+    <div class="flex items-center gap-4">
+      <%= f.color_field :color, class: "w-16 h-12 bg-transparent border border-white/10 rounded-xl cursor-pointer" %>
+      <div class="flex-1">
+        <%= f.text_field :color, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition font-mono", placeholder: "#FF5733" %>
+      </div>
+    </div>
+    <p class="text-white/40 text-sm mt-2">Choose a color or enter a hex code (e.g., #FF5733)</p>
+  </div>
+
+  <!-- Quick Color Picker -->
+  <div>
+    <p class="text-sm font-medium text-white/60 mb-3">Quick colors</p>
+    <div class="flex gap-2">
+      <% Category::COLORS.each do |color| %>
+        <button type="button"
+                class="w-8 h-8 rounded-lg border-2 border-transparent hover:border-white/50 transition"
+                style="background-color: <%= color %>"
+                onclick="document.querySelector('input[name=\"category[color]\"][type=\"text\"]').value = '<%= color %>'; document.querySelector('input[name=\"category[color]\"][type=\"color\"]').value = '<%= color %>'">
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-4 pt-4">
+    <%= f.submit class: "inline-flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-6 py-3 rounded-xl font-medium hover:from-violet-600 hover:to-fuchsia-600 transition shadow-lg shadow-violet-500/25 cursor-pointer" %>
+    <%= link_to 'Cancel', categories_path, class: "px-6 py-3 text-white/70 hover:text-white transition" %>
+  </div>
+<% end %>
+

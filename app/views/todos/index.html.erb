@@ -1,0 +1,118 @@
+<div class="flex gap-8" data-controller="filter">
+  <!-- Sidebar -->
+  <aside class="w-64 flex-shrink-0">
+    <div class="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-5">
+      <h2 class="text-lg font-semibold text-white mb-4">Filters</h2>
+
+      <!-- Filter by Status -->
+      <div class="mb-6">
+        <h3 class="text-sm font-medium text-white/60 uppercase tracking-wider mb-3">Status</h3>
+        <div class="space-y-2">
+          <%= link_to todos_path, class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:filter].blank? ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            <div class="w-2 h-2 rounded-full bg-white/40"></div>
+            All
+          <% end %>
+          <%= link_to todos_path(filter: 'pending'), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:filter] == 'pending' ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+            Pending
+          <% end %>
+          <%= link_to todos_path(filter: 'completed'), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:filter] == 'completed' ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+            Completed
+          <% end %>
+          <%= link_to todos_path(filter: 'overdue'), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:filter] == 'overdue' ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            <div class="w-2 h-2 rounded-full bg-red-400"></div>
+            Overdue
+          <% end %>
+          <%= link_to todos_path(filter: 'due_today'), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:filter] == 'due_today' ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+            Due Today
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Filter by Category -->
+      <% if @categories.any? %>
+        <div class="mb-6">
+          <h3 class="text-sm font-medium text-white/60 uppercase tracking-wider mb-3">Categories</h3>
+          <div class="space-y-2">
+            <% @categories.each do |category| %>
+              <%= link_to todos_path(category_id: category.id), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:category_id].to_s == category.id.to_s ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+                <div class="w-2 h-2 rounded-full" style="background-color: <%= category.color %>"></div>
+                <%= category.name %>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Sort -->
+      <div>
+        <h3 class="text-sm font-medium text-white/60 uppercase tracking-wider mb-3">Sort By</h3>
+        <div class="space-y-2">
+          <%= link_to todos_path(sort: nil, filter: params[:filter], category_id: params[:category_id]), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:sort].blank? ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            Recent
+          <% end %>
+          <%= link_to todos_path(sort: 'priority', filter: params[:filter], category_id: params[:category_id]), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:sort] == 'priority' ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            Priority
+          <% end %>
+          <%= link_to todos_path(sort: 'due_date', filter: params[:filter], category_id: params[:category_id]), class: "flex items-center gap-3 px-3 py-2 rounded-lg transition #{params[:sort] == 'due_date' ? 'bg-violet-500/20 text-violet-300' : 'text-white/70 hover:bg-white/5'}" do %>
+            Due Date
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold text-white">My Todos</h1>
+      <%= link_to new_todo_path, class: "inline-flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-5 py-2.5 rounded-xl font-medium hover:from-violet-600 hover:to-fuchsia-600 transition shadow-lg shadow-violet-500/25" do %>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Add Todo
+      <% end %>
+    </div>
+
+    <!-- Search -->
+    <div class="mb-6">
+      <div class="relative">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text"
+               placeholder="Search todos..."
+               data-filter-target="input"
+               data-action="input->filter#filter"
+               class="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition">
+      </div>
+    </div>
+
+    <!-- Todo List -->
+    <div id="todos" class="space-y-3">
+      <% if @todos.empty? %>
+        <div class="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 bg-white/10 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-medium text-white mb-2">No todos yet</h3>
+          <p class="text-white/60 mb-6">Get started by creating your first todo</p>
+          <%= link_to new_todo_path, class: "inline-flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-5 py-2.5 rounded-xl font-medium hover:from-violet-600 hover:to-fuchsia-600 transition" do %>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Create Todo
+          <% end %>
+        </div>
+      <% else %>
+        <% @todos.each do |todo| %>
+          <%= render partial: 'todo', locals: { todo: todo } %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<%= form_with model: todo, class: "space-y-6", data: { turbo: false } do |f| %>
+  <% if todo.errors.any? %>
+    <div class="bg-red-500/20 border border-red-500/50 text-red-200 px-4 py-3 rounded-xl">
+      <h3 class="font-medium mb-2"><%= pluralize(todo.errors.count, "error") %> prohibited this todo from being saved:</h3>
+      <ul class="list-disc list-inside text-sm">
+        <% todo.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium text-white/80 mb-2" %>
+    <%= f.text_field :title, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition", placeholder: "What needs to be done?" %>
+  </div>
+
+  <div>
+    <%= f.label :description, class: "block text-sm font-medium text-white/80 mb-2" %>
+    <%= f.text_area :description, rows: 3, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition resize-none", placeholder: "Add some details..." %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div>
+      <%= f.label :priority, class: "block text-sm font-medium text-white/80 mb-2" %>
+      <%= f.select :priority, options_for_select([
+        ['None', nil],
+        ['Low', Todo::PRIORITY_LOW],
+        ['Medium', Todo::PRIORITY_MEDIUM],
+        ['High', Todo::PRIORITY_HIGH]
+      ], todo.priority), {}, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition" %>
+    </div>
+
+    <div>
+      <%= f.label :due_date, class: "block text-sm font-medium text-white/80 mb-2" %>
+      <%= f.date_field :due_date, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition" %>
+    </div>
+
+    <div>
+      <%= f.label :category_id, "Category", class: "block text-sm font-medium text-white/80 mb-2" %>
+      <%= f.collection_select :category_id, @categories, :id, :name, { include_blank: 'No Category' }, class: "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-4 pt-4">
+    <%= f.submit class: "inline-flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white px-6 py-3 rounded-xl font-medium hover:from-violet-600 hover:to-fuchsia-600 transition shadow-lg shadow-violet-500/25 cursor-pointer" %>
+    <%= link_to 'Cancel', todos_path, class: "px-6 py-3 text-white/70 hover:text-white transition" %>
+  </div>
+<% end %>
+
